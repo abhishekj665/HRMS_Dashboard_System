@@ -135,6 +135,8 @@ export const logInService = async ({ email, password }) => {
 export const verifyOtpService = async (email, otp, purpose) => {
   const transaction = await sequelize.transaction();
   try {
+
+    console.log(purpose, "purpose");
     
     const otpData = await findOtpData(email, purpose);
 

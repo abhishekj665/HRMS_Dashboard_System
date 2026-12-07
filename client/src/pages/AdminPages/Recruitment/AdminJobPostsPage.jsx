@@ -34,6 +34,16 @@ import {
 import { toast } from "react-toastify";
 import { Apartment } from "@mui/icons-material";
 
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const getSlugError = (slug) => {
+  if (!slug) return "";
+  if (slug.length > 100) return "Slug must be 100 characters or fewer";
+  if (!SLUG_PATTERN.test(slug)) {
+    return "Use lowercase letters and numbers separated by single hyphens";
+  }
+  return "";
+};
+
 export default function AdminJobPostsPage() {
   const [jobPosts, setJobPosts] = useState([]);
   const [expandedId, setExpandedId] = useState(null);
@@ -64,8 +74,16 @@ export default function AdminJobPostsPage() {
   };
 
   const handleUpdate = async () => {
+    const slugError = getSlugError((form.slug || "").trim());
+    if (slugError) {
+      toast.error(slugError);
+      return;
+    }
     try {
-      const res = await updateJobPost(selectedId, form);
+      const res = await updateJobPost(selectedId, {
+        ...form,
+        slug: (form.slug || "").trim(),
+      });
       if (res.success) {
         toast.success("Job Post Updated");
         setOpenDialog(false);
@@ -282,6 +300,8 @@ export default function AdminJobPostsPage() {
               label="Slug"
               value={form.slug}
               onChange={(e) => setForm({ ...form, slug: e.target.value })}
+              error={Boolean(getSlugError((form.slug || "").trim()))}
+              helperText={getSlugError((form.slug || "").trim()) || "Use lowercase letters and numbers separated by single hyphens"}
               fullWidth
             />
 
