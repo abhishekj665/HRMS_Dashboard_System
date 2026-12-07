@@ -3,11 +3,24 @@ import Joi from "joi";
 const text = (max = 500) => Joi.string().trim().max(max);
 const uuid = Joi.string().guid({ version: ["uuidv4", "uuidv5"] });
 const date = Joi.date().iso();
+const jobSlug = Joi.string()
+  .trim()
+  .max(100)
+  .pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  .messages({
+    "string.pattern.base": "Slug must contain lowercase letters, numbers, and single hyphens only",
+  });
+
+export const jobPostingUpdateSchema = Joi.object({
+  slug: jobSlug.allow("", null).optional(),
+})
+  .unknown(true)
+  .required();
 
 export const verifyOtpSchema = Joi.object({
   email: Joi.string().trim().email().max(254).required(),
   otp: Joi.string().trim().pattern(/^\d{4,8}$/).required(),
-  purpose: Joi.string().trim().valid("SIGNUP", "FORGOT_PASSWORD", "VERIFY_EMAIL").insensitive().required(),
+  purpose: Joi.string().trim().valid("SIGNUP", "FORGOT_PASSWORD", "LOGIN").insensitive().required(),
 });
 
 export const forgotPasswordSchema = Joi.object({

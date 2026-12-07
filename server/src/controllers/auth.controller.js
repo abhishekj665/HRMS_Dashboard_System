@@ -26,6 +26,8 @@ export const verifyOtp = async (req, res, next) => {
   try {
     let { email, otp, purpose } = req.body;
 
+    console.log(email, otp, purpose, "verifyOtp");
+
     if (!purpose || !otp || !email) {
       throw new AppError(403, "Email or Purpose or OTP is required");
     }
