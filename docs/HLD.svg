@@ -1,55 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
-  <title id="title">HRMS Dashboard System — High-Level Design</title>
-  <desc id="description">Architecture view of the HRMS web clients, frontend, Express API, domain services, persistence, integrations, realtime channel, and CI pipeline.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#334155"/></marker>
-    <marker id="greenArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#15803d"/></marker>
-    <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#0f172a}.title{font-size:34px;font-weight:750}.subtitle{font-size:16px;fill:#475569}.group{font-size:19px;font-weight:700}.heading{font-size:20px;font-weight:700}.body{font-size:15px;fill:#334155}.small{font-size:13px;fill:#475569}.panel{stroke-width:2.5}.card{fill:#fff;fill-opacity:.84;stroke-width:1.5}.line{fill:none;stroke:#334155;stroke-width:3;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}.green{fill:none;stroke:#15803d;stroke-width:3;marker-end:url(#greenArrow);stroke-linecap:round;stroke-linejoin:round}
-    </style>
-  </defs>
-  <rect width="1600" height="1000" fill="#fff"/>
-  <text x="64" y="62" class="title">HRMS Dashboard System</text>
-  <text x="64" y="92" class="subtitle">High-Level Design · application boundaries and primary request flows</text>
-
-  <rect x="48" y="135" width="250" height="500" rx="22" fill="#eff6ff" stroke="#60a5fa" class="panel"/><text x="72" y="175" class="group">People and clients</text>
-  <rect x="72" y="205" width="202" height="100" rx="15" fill="#dbeafe" stroke="#60a5fa" class="card"/><text x="173" y="245" text-anchor="middle" class="heading">Employees · Managers</text><text x="173" y="275" text-anchor="middle" class="body">Organization admins</text>
-  <rect x="72" y="330" width="202" height="78" rx="15" fill="#fff" stroke="#93c5fd" class="card"/><text x="173" y="363" text-anchor="middle" class="body" font-weight="700">Public candidates</text><text x="173" y="387" text-anchor="middle" class="small">Career site and applications</text>
-  <rect x="72" y="433" width="202" height="160" rx="15" fill="#fff" stroke="#93c5fd" class="card"/><text x="173" y="472" text-anchor="middle" class="body" font-weight="700">Browser clients</text><text x="173" y="505" text-anchor="middle" class="small">HTTPS with cookie session</text><text x="173" y="532" text-anchor="middle" class="small">Socket.IO connection</text><text x="173" y="559" text-anchor="middle" class="small">Dashboard and career pages</text>
-
-  <rect x="340" y="135" width="300" height="500" rx="22" fill="#eff6ff" stroke="#3b82f6" class="panel"/><text x="364" y="175" class="group">Web application</text>
-  <rect x="364" y="205" width="252" height="112" rx="15" fill="#dbeafe" stroke="#60a5fa" class="card"/><text x="490" y="246" text-anchor="middle" class="heading">React + Vite</text><text x="490" y="276" text-anchor="middle" class="body">React Router · Redux Toolkit</text><text x="490" y="299" text-anchor="middle" class="small">Role-protected routes</text>
-  <rect x="364" y="344" width="252" height="112" rx="15" fill="#fff" stroke="#93c5fd" class="card"/><text x="490" y="383" text-anchor="middle" class="body" font-weight="700">Session and access</text><text x="490" y="412" text-anchor="middle" class="small">Cross-tab session validation</text><text x="490" y="436" text-anchor="middle" class="small">Role-aware dashboard routing</text>
-  <rect x="364" y="483" width="252" height="120" rx="15" fill="#fff" stroke="#93c5fd" class="card"/><text x="490" y="522" text-anchor="middle" class="body" font-weight="700">Recruitment experience</text><text x="490" y="551" text-anchor="middle" class="small">Public careers and job details</text><text x="490" y="576" text-anchor="middle" class="small">Employee applications and referrals</text>
-
-  <rect x="682" y="135" width="350" height="500" rx="22" fill="#fffbeb" stroke="#f59e0b" class="panel"/><text x="706" y="175" class="group">Express API</text>
-  <rect x="706" y="205" width="302" height="90" rx="15" fill="#fef3c7" stroke="#fbbf24" class="card"/><text x="857" y="243" text-anchor="middle" class="body" font-weight="700">Ingress and request limits</text><text x="857" y="270" text-anchor="middle" class="small">CORS · proxy-aware client IP</text>
-  <rect x="706" y="319" width="302" height="90" rx="15" fill="#fff" stroke="#fcd34d" class="card"/><text x="857" y="357" text-anchor="middle" class="body" font-weight="700">Authentication and validation</text><text x="857" y="384" text-anchor="middle" class="small">JWT cookie · roles · Joi · uploads</text>
-  <rect x="706" y="433" width="302" height="80" rx="15" fill="#fff" stroke="#fcd34d" class="card"/><text x="857" y="468" text-anchor="middle" class="body" font-weight="700">Public and protected routes</text><text x="857" y="493" text-anchor="middle" class="small">Auth · HR · recruitment · careers</text>
-  <rect x="706" y="537" width="302" height="66" rx="15" fill="#fff" stroke="#fcd34d" class="card"/><text x="857" y="577" text-anchor="middle" class="body" font-weight="700">Controllers · centralized errors</text>
-
-  <rect x="1074" y="135" width="260" height="500" rx="22" fill="#f0fdf4" stroke="#22c55e" class="panel"/><text x="1098" y="175" class="group">Domain services</text>
-  <rect x="1098" y="205" width="212" height="112" rx="15" fill="#dcfce7" stroke="#86efac" class="card"/><text x="1204" y="245" text-anchor="middle" class="body" font-weight="700">Business workflows</text><text x="1204" y="274" text-anchor="middle" class="small">Recruitment · HR · payments</text><text x="1204" y="298" text-anchor="middle" class="small">Profiles · subscriptions</text>
-  <rect x="1098" y="344" width="212" height="112" rx="15" fill="#fff" stroke="#86efac" class="card"/><text x="1204" y="384" text-anchor="middle" class="body" font-weight="700">Recruitment</text><text x="1204" y="413" text-anchor="middle" class="small">Applications and referrals</text><text x="1204" y="437" text-anchor="middle" class="small">Job and tenant validation</text>
-  <rect x="1098" y="483" width="212" height="120" rx="15" fill="#fff" stroke="#86efac" class="card"/><text x="1204" y="523" text-anchor="middle" class="body" font-weight="700">Tenant boundaries</text><text x="1204" y="552" text-anchor="middle" class="small">Organization-scoped queries</text><text x="1204" y="576" text-anchor="middle" class="small">requireTenantId · scoped filters</text>
-
-  <rect x="1370" y="135" width="182" height="500" rx="22" fill="#f5f3ff" stroke="#8b5cf6" class="panel"/><text x="1394" y="175" class="group">Persistence</text>
-  <rect x="1392" y="220" width="138" height="160" rx="15" fill="#ede9fe" stroke="#a78bfa" class="card"/><ellipse cx="1461" cy="259" rx="34" ry="12" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3"/><path d="M1427 259v70c0 7 15 13 34 13s34-6 34-13v-70M1427 295c0 7 15 13 34 13s34-6 34-13" fill="none" stroke="#6d28d9" stroke-width="3"/><text x="1461" y="370" text-anchor="middle" class="body" font-weight="700">MySQL</text>
-  <text x="1392" y="424" class="small">Sequelize ORM</text><text x="1392" y="454" class="small">Users and HR records</text><text x="1392" y="484" class="small">Recruitment</text><text x="1392" y="514" class="small">Subscriptions</text><text x="1392" y="544" class="small">Tenant-owned data</text>
-
-  <path d="M298 380H330V260H352" class="line"/><path d="M640 260H672" class="line"/><path d="M1032 260H1064" class="line"/><path d="M1334 300H1360" class="line"/>
-  <text x="304" y="352" class="small">HTTPS</text><text x="644" y="245" class="small">API</text><text x="1036" y="245" class="small">service calls</text>
-
-  <rect x="340" y="700" width="520" height="210" rx="22" fill="#fff1f2" stroke="#fb7185" class="panel"/><text x="364" y="740" class="group">External integrations</text>
-  <rect x="364" y="766" width="145" height="110" rx="14" fill="#ffe4e6" stroke="#fda4af" class="card"/><text x="436" y="809" text-anchor="middle" class="body" font-weight="700">Brevo</text><text x="436" y="839" text-anchor="middle" class="small">OTP · recruitment email</text><text x="436" y="860" text-anchor="middle" class="small">referral notices</text>
-  <rect x="526" y="766" width="145" height="110" rx="14" fill="#fff" stroke="#fda4af" class="card"/><text x="598" y="809" text-anchor="middle" class="body" font-weight="700">Cloudinary</text><text x="598" y="839" text-anchor="middle" class="small">Resume and</text><text x="598" y="860" text-anchor="middle" class="small">document storage</text>
-  <rect x="688" y="766" width="148" height="110" rx="14" fill="#fff" stroke="#fda4af" class="card"/><text x="762" y="809" text-anchor="middle" class="body" font-weight="700">Razorpay</text><text x="762" y="839" text-anchor="middle" class="small">Payments · orders</text><text x="762" y="860" text-anchor="middle" class="small">signed webhook</text>
-  <path d="M1204 635V676H436V754" class="green"/><path d="M1218 635V668H598V754" class="green"/><path d="M1232 635V660H762V754" class="green"/>
-
-  <rect x="900" y="700" width="270" height="210" rx="22" fill="#ecfeff" stroke="#06b6d4" class="panel"/><text x="924" y="740" class="group">Realtime channel</text><rect x="924" y="766" width="222" height="110" rx="14" fill="#cffafe" stroke="#67e8f9" class="card"/><text x="1035" y="808" text-anchor="middle" class="body" font-weight="700">Socket.IO</text><text x="1035" y="839" text-anchor="middle" class="small">JWT cookie validation</text><text x="1035" y="860" text-anchor="middle" class="small">Tenant-scoped event rooms</text>
-  <path d="M490 635V676H1035V754" class="line"/><path d="M1250 635V686H1155V754" class="line"/>
-
-  <rect x="1210" y="700" width="342" height="210" rx="22" fill="#f0f9ff" stroke="#38bdf8" class="panel"/><text x="1234" y="740" class="group">Continuous integration</text><rect x="1234" y="766" width="294" height="110" rx="14" fill="#e0f2fe" stroke="#7dd3fc" class="card"/><text x="1254" y="808" class="body" font-weight="700">GitHub Actions</text><text x="1254" y="839" class="small">Server Jest tests and coverage</text><text x="1254" y="860" class="small">Client production build</text>
-  <path d="M860 812H886" class="line"/><path d="M1170 812H1196" class="line"/>
-  <text x="64" y="965" class="small">Rate limits: standard API 300 requests/IP/15 min · authentication 12 requests/IP/15 min · in-memory store per API process.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1150" width="1820" height="1150" font-family="'DejaVu Sans', Verdana, 'Segoe UI', sans-serif" fill="#1d1a2e" xmlns:c2pa="http://c2pa.org/manifest">
+<title>HRMS Dashboard: System Architecture (multi-organization)</title>
+<defs><marker id="a" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L14 7L0 14Z" fill="#6e5f99"/></marker></defs>
+<rect width="1820" height="1150" fill="#f4f1fa"/>
+<text x="910" y="40" font-size="32" text-anchor="middle" dominant-baseline="central" font-weight="bold">HRMS Dashboard: System Architecture (multi-organization)</text>
+<!-- Layers -->
+<rect x="60" y="80" width="801" height="121" rx="18" fill="#e9e4f7"/>
+<rect x="60" y="240" width="1131" height="271" rx="18" fill="#d9e2fb"/>
+<rect x="310" y="560" width="881" height="131" rx="18" fill="#d9ecdd"/>
+<rect x="60" y="730" width="1381" height="151" rx="18" fill="#fadbe6"/>
+<rect x="60" y="990" width="1381" height="131" rx="18" fill="#e6e4eb"/>
+<rect x="1500" y="700" width="271" height="301" rx="18" fill="#fcebd3"/>
+<text x="790" y="102" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">USERS</text>
+<text x="1000" y="262" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">CLIENT: React 19 + Vite (Vercel)</text>
+<text x="750" y="580" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">SERVER: Node.js + Express 5</text>
+<text x="600" y="742" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">DOMAIN MODULES</text>
+<text x="600" y="765" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">controllers, services</text>
+<text x="1305" y="1044" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">EXTERNAL</text>
+<text x="1305" y="1066" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">SERVICES</text>
+<text x="1634" y="722" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="bold">DATA</text>
+<!-- Connectors -->
+<path d="M200 188V278" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700 188V278" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M200 363V450H336" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M600 363V390H480V416" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M750 363V416" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M820 363V390H1050V416" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M450 485V586" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M565 635H636" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M750 678V725" fill="none" stroke="#6e5f99" stroke-width="3"/>
+<path d="M636 450H565" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)" stroke-dasharray="10 6"/>
+<path d="M1050 485V593" fill="none" stroke="#6e5f99" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M865 635H936" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)" stroke-dasharray="10 6"/>
+<path d="M200 725H1300" fill="none" stroke="#6e5f99" stroke-width="3"/>
+<path d="M200 725V783" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M450 725V783" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M750 725V783" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1050 725V783" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1300 725V783" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M200 868V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M450 868V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700 868V925H510V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M750 868V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M800 868V925H990V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1080 868V1023" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1440 775H1521" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1635 818V898" fill="none" stroke="#6e5f99" stroke-width="3" marker-end="url(#a)"/>
+<text x="462" y="535" font-size="16" text-anchor="start" dominant-baseline="central">HTTPS + cookie</text>
+<text x="1062" y="535" font-size="16" text-anchor="start" dominant-baseline="central">WebSocket</text>
+<text x="900" y="612" font-size="15" text-anchor="middle" dominant-baseline="central">emits</text>
+<!-- Nodes -->
+<rect x="86" y="133" width="229" height="55" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="200.5" y="160.5" font-size="17" text-anchor="middle" dominant-baseline="central">Job candidates</text>
+<rect x="566" y="133" width="269" height="55" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="700.5" y="160.5" font-size="17" text-anchor="middle" dominant-baseline="central">Admin · Manager · Employee</text>
+<rect x="86" y="278" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="200.5" y="310.5" font-size="17" text-anchor="middle" dominant-baseline="central">Career pages</text>
+<text x="200.5" y="330.5" font-size="17" text-anchor="middle" dominant-baseline="central">jobs · apply · offer</text>
+<rect x="556" y="278" width="289" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="700.5" y="300.5" font-size="17" text-anchor="middle" dominant-baseline="central">Pages</text>
+<text x="700.5" y="320.5" font-size="17" text-anchor="middle" dominant-baseline="central">Admin · Manager · Employee</text>
+<text x="700.5" y="340.5" font-size="17" text-anchor="middle" dominant-baseline="central">Auth · Organization</text>
+<rect x="336" y="416" width="229" height="69" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="450.5" y="440.5" font-size="17" text-anchor="middle" dominant-baseline="central">API services</text>
+<text x="450.5" y="460.5" font-size="17" text-anchor="middle" dominant-baseline="central">(Axios)</text>
+<rect x="636" y="416" width="229" height="69" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="750.5" y="440.5" font-size="17" text-anchor="middle" dominant-baseline="central">Redux Toolkit</text>
+<text x="750.5" y="460.5" font-size="17" text-anchor="middle" dominant-baseline="central">auth · ProtectedRoute</text>
+<rect x="936" y="416" width="229" height="69" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1050.5" y="450.5" font-size="17" text-anchor="middle" dominant-baseline="central">Socket.IO client</text>
+<rect x="336" y="586" width="229" height="99" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="450.5" y="605.5" font-size="17" text-anchor="middle" dominant-baseline="central">Middleware</text>
+<text x="450.5" y="625.5" font-size="17" text-anchor="middle" dominant-baseline="central">CORS · rate limit · JWT</text>
+<text x="450.5" y="645.5" font-size="17" text-anchor="middle" dominant-baseline="central">role · subscription</text>
+<text x="450.5" y="665.5" font-size="17" text-anchor="middle" dominant-baseline="central">Joi · Multer</text>
+<rect x="636" y="593" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="750.5" y="635.5" font-size="17" text-anchor="middle" dominant-baseline="central">REST routes</text>
+<rect x="936" y="593" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1050.5" y="625.5" font-size="17" text-anchor="middle" dominant-baseline="central">Socket.IO server</text>
+<text x="1050.5" y="645.5" font-size="17" text-anchor="middle" dominant-baseline="central">tenant and role rooms</text>
+<rect x="86" y="783" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="200.5" y="815.5" font-size="17" text-anchor="middle" dominant-baseline="central">Subscription</text>
+<text x="200.5" y="835.5" font-size="17" text-anchor="middle" dominant-baseline="central">Payment</text>
+<rect x="336" y="783" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="450.5" y="815.5" font-size="17" text-anchor="middle" dominant-baseline="central">Auth · Organization</text>
+<text x="450.5" y="835.5" font-size="17" text-anchor="middle" dominant-baseline="central">Department · Profile</text>
+<rect x="636" y="783" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="750.5" y="815.5" font-size="17" text-anchor="middle" dominant-baseline="central">Recruitment</text>
+<text x="750.5" y="835.5" font-size="17" text-anchor="middle" dominant-baseline="central">requisition to offer</text>
+<rect x="936" y="783" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1050.5" y="815.5" font-size="17" text-anchor="middle" dominant-baseline="central">Expenses · Assets</text>
+<text x="1050.5" y="835.5" font-size="17" text-anchor="middle" dominant-baseline="central">Requests</text>
+<rect x="1186" y="783" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1300.5" y="815.5" font-size="17" text-anchor="middle" dominant-baseline="central">Attendance</text>
+<text x="1300.5" y="835.5" font-size="17" text-anchor="middle" dominant-baseline="central">Leave</text>
+<rect x="86" y="1023" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="200.5" y="1055.5" font-size="17" text-anchor="middle" dominant-baseline="central">Razorpay</text>
+<text x="200.5" y="1075.5" font-size="17" text-anchor="middle" dominant-baseline="central">payments</text>
+<rect x="336" y="1023" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="450.5" y="1055.5" font-size="17" text-anchor="middle" dominant-baseline="central">Brevo</text>
+<text x="450.5" y="1075.5" font-size="17" text-anchor="middle" dominant-baseline="central">email · OTP</text>
+<rect x="636" y="1023" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="750.5" y="1055.5" font-size="17" text-anchor="middle" dominant-baseline="central">Puppeteer</text>
+<text x="750.5" y="1075.5" font-size="17" text-anchor="middle" dominant-baseline="central">PDF generation</text>
+<rect x="936" y="1023" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1050.5" y="1055.5" font-size="17" text-anchor="middle" dominant-baseline="central">Cloudinary</text>
+<text x="1050.5" y="1075.5" font-size="17" text-anchor="middle" dominant-baseline="central">file storage</text>
+<rect x="1521" y="733" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1635.5" y="765.5" font-size="17" text-anchor="middle" dominant-baseline="central">Sequelize models</text>
+<text x="1635.5" y="785.5" font-size="17" text-anchor="middle" dominant-baseline="central">tenant-scoped</text>
+<rect x="1521" y="898" width="229" height="85" rx="14" fill="#ffffff" stroke="#8a78ad" stroke-width="1.5"/>
+<text x="1635.5" y="940.5" font-size="17" text-anchor="middle" dominant-baseline="central">MySQL</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNTA0ZWY4Ny0yNzFkLTQ5YTgtYTY5Ny04MjUyMjY4YWQ2ZjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLlRa3vWoEUjER4ZxupmJYUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYWRlYjBhZi1jZTg1LTQwMGQtYWM2Yy0xZWE0MTRkZDY3MGZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNouee/njIXYW3Cr4bODJP+tQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggTsJf9TUwe0sHv44jFdNtyIHuMfuQptyPPl83cxAsU+KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEtSXOefqt2CPZ/9VGkhVuYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPiEFGjK34O6fkrixksrxBBnrnVELIH84LGJzRcMBZq9ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS4UZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU1MDRlZjg3LTI3MWQtNDlhOC1hNjk3LTgyNTIyNjhhZDZmMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU2N2Q3ODQwLTNmYWYtNDViZC05M2ZlLTYzMDE4MjhiYTcxN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBOwl/1NTB7Swe/jiMV023Ige4x+5Cm3I8+XzdzECxT4qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg8j7QEqSNpiG7dOY355OadyLzoAnSh1/ZM91b8I03hu2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggDaCtz1tIEB2l8An/TzI5Cp9tzQI6Xyn1DP63EK5ixQB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAj11/sL+It+uw7XUi3vJ4374IVZlMAswh0vrkvFhCbTuVX5A7v27MhNltixf6Ob019TvjQ3QbAgSmy9jIAJ7Gc=</c2pa:manifest></metadata></svg>
